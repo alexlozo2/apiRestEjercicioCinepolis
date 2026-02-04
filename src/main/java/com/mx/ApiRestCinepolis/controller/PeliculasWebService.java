@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.mx.ApiRestCinepolis.model.Peliculas;
@@ -62,9 +63,9 @@ public class PeliculasWebService {
 	
 	
 	@DeleteMapping("/eliminar")
-	public ResponseEntity<String> eliminar(@RequestBody Peliculas entity){
+	public ResponseEntity<String> eliminar(@RequestParam Integer id){
 		
-		String mensaje = iPeliculasService.eliminar(entity.getIdPelicula());
+		String mensaje = iPeliculasService.eliminar(id);
 		
 		return new ResponseEntity<String>(mensaje, HttpStatus.OK);
 
